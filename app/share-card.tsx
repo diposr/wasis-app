@@ -10,7 +10,11 @@ const { width } = Dimensions.get('window');
 const CARD_WIDTH = width;
 const CARD_HEIGHT = (width * 16) / 9; // 9:16 aspect ratio
 
+<<<<<<< HEAD
 const DraggablePill = ({ text, color, initialX, initialY }: any) => {
+=======
+const DraggableName = ({ text, initialX, initialY }: { text: string; initialX: number; initialY: number }) => {
+>>>>>>> 872a0cc (Polish share card screen with richer draggable components)
   const pan = useRef(new Animated.ValueXY({ x: initialX, y: initialY })).current;
 
   const panResponder = useRef(
@@ -36,12 +40,90 @@ const DraggablePill = ({ text, color, initialX, initialY }: any) => {
   return (
     <Animated.View
       {...panResponder.panHandlers}
+<<<<<<< HEAD
       style={[
         pan.getLayout(),
         styles.pillContainer
       ]}
     >
       <Text style={[styles.pillText, { color }]}>{text}</Text>
+=======
+      style={[pan.getLayout(), { position: 'absolute' }]}
+    >
+      <Text style={styles.draggableName}>{text}</Text>
+    </Animated.View>
+  );
+};
+
+const DraggablePill = ({
+  text,
+  color,
+  initialX,
+  initialY,
+  size = 'md',
+  radius = 999,
+  variant = 'glass',
+}: {
+  text: string;
+  color: string;
+  initialX: number;
+  initialY: number;
+  size?: 'sm' | 'md' | 'lg';
+  radius?: number;
+  variant?: 'glass' | 'solid' | 'outline';
+}) => {
+  const pan = useRef(new Animated.ValueXY({ x: initialX, y: initialY })).current;
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onPanResponderMove: Animated.event(
+        [null, { dx: pan.x, dy: pan.y }],
+        { useNativeDriver: false }
+      ),
+      onPanResponderGrant: () => {
+        pan.setOffset({
+          x: (pan.x as any)._value,
+          y: (pan.y as any)._value,
+        });
+        pan.setValue({ x: 0, y: 0 });
+      },
+      onPanResponderRelease: () => {
+        pan.flattenOffset();
+      },
+    })
+  ).current;
+
+  const sizeStyles = {
+    sm: { fontSize: 13, paddingVertical: 7, paddingHorizontal: 12 },
+    md: { fontSize: 16, paddingVertical: 10, paddingHorizontal: 16 },
+    lg: { fontSize: 20, paddingVertical: 14, paddingHorizontal: 20 },
+  }[size];
+
+  const variantStyles = {
+    solid: { backgroundColor: color, borderWidth: 0, borderColor: 'transparent', textColor: '#000000' },
+    outline: { backgroundColor: 'transparent', borderWidth: 2, borderColor: color, textColor: color },
+    glass: { backgroundColor: 'rgba(0,0,0,0.72)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', textColor: color },
+  }[variant];
+
+  return (
+    <Animated.View
+      {...panResponder.panHandlers}
+      style={[
+        pan.getLayout(),
+        {
+          position: 'absolute',
+          backgroundColor: variantStyles.backgroundColor,
+          paddingHorizontal: sizeStyles.paddingHorizontal,
+          paddingVertical: sizeStyles.paddingVertical,
+          borderRadius: radius,
+          borderWidth: variantStyles.borderWidth,
+          borderColor: variantStyles.borderColor,
+        },
+      ]}
+    >
+      <Text style={[styles.pillText, { color: variantStyles.textColor, fontSize: sizeStyles.fontSize }]}>{text}</Text>
+>>>>>>> 872a0cc (Polish share card screen with richer draggable components)
     </Animated.View>
   );
 };
@@ -89,11 +171,19 @@ export default function ShareCardScreen() {
           <View style={styles.overlay} pointerEvents="none" />
 
           {/* Draggable Elements */}
+<<<<<<< HEAD
           <DraggablePill text={`🍽️ ${name}`} color="#ffffff" initialX={20} initialY={100} />
           <DraggablePill text={`🔥 ${calories} kalori`} color={colors.primary} initialX={20} initialY={160} />
           <DraggablePill text={`💪 ${protein} gr protein`} color={colors.primary} initialX={20} initialY={220} />
           <DraggablePill text={`🍚 ${carbs} gr karbo`} color="#00daf3" initialX={20} initialY={280} />
           <DraggablePill text={`🥑 ${fat} gr lemak`} color="#ffaaf7" initialX={20} initialY={340} />
+=======
+          <DraggableName text={name as string} initialX={20} initialY={80} />
+          <DraggablePill text={`🔥 ${calories} kalori`} color={colors.primary} initialX={20} initialY={200} variant="solid" size="md" radius={999} />
+          <DraggablePill text={`💪 ${protein} gr protein`} color={colors.primary} initialX={20} initialY={260} variant="outline" size="md" radius={16} />
+          <DraggablePill text={`🍚 ${carbs} gr karbo`} color="#00daf3" initialX={20} initialY={320} variant="glass" size="md" radius={999} />
+          <DraggablePill text={`🥑 ${fat} gr lemak`} color="#ffaaf7" initialX={20} initialY={380} variant="outline" size="sm" radius={12} />
+>>>>>>> 872a0cc (Polish share card screen with richer draggable components)
 
           {/* Fixed Watermark */}
           <View style={styles.watermarkWrapper} pointerEvents="none">
@@ -168,6 +258,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     backgroundColor: 'rgba(0,0,0,0.2)', // Standard dark gradient drop mapping for contrast
   },
+<<<<<<< HEAD
   pillContainer: {
     position: 'absolute',
     backgroundColor: 'rgba(0,0,0,0.75)',
@@ -176,6 +267,18 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.1)',
+=======
+  draggableName: {
+    fontSize: 32,
+    fontWeight: '900',
+    color: '#ffffff',
+    letterSpacing: -1,
+    lineHeight: 36,
+    maxWidth: 280,
+    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8,
+>>>>>>> 872a0cc (Polish share card screen with richer draggable components)
   },
   pillText: {
     fontSize: 16,
@@ -223,7 +326,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
+<<<<<<< HEAD
     paddingVertical: 16,
+=======
+    paddingVertical: 12,
+>>>>>>> 872a0cc (Polish share card screen with richer draggable components)
     backgroundColor: '#131313',
     borderTopWidth: 1,
     borderTopColor: 'rgba(255,255,255,0.1)',
@@ -235,7 +342,11 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   backBtnText: {
+<<<<<<< HEAD
     color: '#ffffff',
+=======
+    color: 'rgba(255,255,255,0.75)',
+>>>>>>> 872a0cc (Polish share card screen with richer draggable components)
     fontSize: 15,
     fontWeight: '600',
   },
